@@ -1,69 +1,162 @@
-import Image from "next/image";
+import { InquiryForm } from "@/components/inquiry-form";
+import { services, site, steps } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <>
+      <header className="sticky top-0 z-10 border-b border-line bg-background/80 backdrop-blur">
+        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+          <a href="#" className="text-sm font-semibold tracking-tight">
+            {site.name}
+          </a>
+          <div className="flex items-center gap-6 text-sm text-muted">
+            <a href="#services" className="hidden hover:text-foreground sm:inline">
+              Services
+            </a>
+            <a href="#process" className="hidden hover:text-foreground sm:inline">
+              Process
+            </a>
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#contact"
+              className="rounded-full bg-foreground px-4 py-1.5 text-background transition-opacity hover:opacity-80"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              Contact
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="mx-auto max-w-5xl px-6 pb-24 pt-28 sm:pt-36">
+          <p className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+            Websites · Dashboards · Table QR
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-6xl">
+            Digital tools that make your business run smoother.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted text-pretty">{site.tagline}</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-80"
+            >
+              Start a project
+            </a>
+            <a
+              href="#services"
+              className="rounded-full border border-line px-6 py-3 text-sm font-medium transition-colors hover:border-foreground"
+            >
+              See what we do
+            </a>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section id="services" className="scroll-mt-20 border-t border-line">
+          <div className="mx-auto max-w-5xl px-6 py-24">
+            <SectionLabel index="01" label="Services" />
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
+              Three things, done well.
+            </h2>
+            <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+              {services.map((s) => (
+                <article key={s.id} className="flex flex-col bg-background p-8">
+                  <h3 className="text-lg font-semibold">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{s.summary}</p>
+                  <ul className="mt-6 space-y-2 text-sm">
+                    {s.points.map((p) => (
+                      <li key={p} className="flex items-center gap-2">
+                        <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section id="process" className="scroll-mt-20 border-t border-line">
+          <div className="mx-auto max-w-5xl px-6 py-24">
+            <SectionLabel index="02" label="Process" />
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
+              Simple from first message to launch.
+            </h2>
+            <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="font-mono text-xs text-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-2 font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="scroll-mt-20 border-t border-line">
+          <div className="mx-auto grid max-w-5xl gap-14 px-6 py-24 md:grid-cols-[1fr_1.4fr]">
+            <div>
+              <SectionLabel index="03" label="Contact" />
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight">
+                Interested? Let&apos;s talk.
+              </h2>
+              <p className="mt-4 text-muted text-pretty">
+                Tell us a bit about your business and what you need. We usually reply
+                within one working day.
+              </p>
+            </div>
+            <InquiryForm />
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <Year /> {site.name}
+          </p>
+          <div className="flex gap-6">
+            {site.contactEmail && (
+              <a href={`mailto:${site.contactEmail}`} className="hover:text-foreground">
+                {site.contactEmail}
+              </a>
+            )}
+            {site.whatsapp && (
+              <a href={`https://wa.me/${site.whatsapp}`} className="hover:text-foreground">
+                WhatsApp
+              </a>
+            )}
+            {site.instagram && (
+              <a
+                href={`https://instagram.com/${site.instagram}`}
+                className="hover:text-foreground"
+              >
+                Instagram
+              </a>
+            )}
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+async function Year() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+function SectionLabel({ index, label }: { index: string; label: string }) {
+  return (
+    <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+      <span className="text-accent">{index}</span> — {label}
+    </p>
   );
 }
