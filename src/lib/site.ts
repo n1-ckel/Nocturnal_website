@@ -42,6 +42,32 @@ export const steps = [
   { title: "Launch", text: "We go live and stay around for support." },
 ];
 
+// About page. Placeholder copy: replace with your own story.
+export const about = {
+  headline: "A small studio building practical digital tools for real businesses.",
+  intro:
+    "We help shops, cafés and growing teams get online and run smarter, without the jargon or the agency price tag.",
+  story: [
+    "We started because we kept seeing the same problem: good businesses held back by outdated websites, scattered spreadsheets and paper menus.",
+    "So we focus on a few things and do them properly. A website that explains what you do. A dashboard that shows how you're doing. A QR ordering system that lets your staff focus on customers.",
+    "Every project is built around how your business actually works, and we stay around after launch to keep it running smoothly.",
+  ],
+  values: [
+    {
+      title: "Simple by default",
+      text: "Clean design and clear features. If it doesn't help your business, we leave it out.",
+    },
+    {
+      title: "Honest timelines",
+      text: "Clear scope and pricing up front, with regular updates while we build.",
+    },
+    {
+      title: "Here after launch",
+      text: "Support, fixes and updates don't stop the day your project goes live.",
+    },
+  ],
+};
+
 // Replace with real price ranges in your currency, e.g. "Under $2,000".
 export const budgets = [
   "Not sure yet",
