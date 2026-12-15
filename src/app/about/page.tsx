@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <main className="flex-1">
       {/* Intro */}
-      <section className="mx-auto max-w-5xl px-6 pb-24 pt-28 sm:pt-36">
+      <section className="mx-auto max-w-6xl px-6 pb-24 pt-28 sm:pt-36">
         <p className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">
           About {site.name}
         </p>
@@ -24,7 +24,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="border-t border-line">
-        <div className="mx-auto grid max-w-5xl gap-10 px-6 py-24 md:grid-cols-[1fr_1.6fr]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-24 md:grid-cols-[1fr_1.6fr]">
           <div>
             <SectionLabel index="01" label="Our story" />
             <h2 className="mt-4 text-3xl font-semibold tracking-tight">Why we do this.</h2>
@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       {/* Values */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-5xl px-6 py-24">
+        <div className="mx-auto max-w-6xl px-6 py-24">
           <SectionLabel index="02" label="How we work" />
           <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight">
             What you can expect from us.
@@ -57,7 +57,7 @@ export default function AboutPage() {
 
       {/* What we build */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-5xl px-6 py-24">
+        <div className="mx-auto max-w-6xl px-6 py-24">
           <SectionLabel index="03" label="What we build" />
           <ul className="mt-10 divide-y divide-line border-y border-line">
             {services.map((s) => (
@@ -72,11 +72,11 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-col items-start gap-6 px-6 py-24 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-24 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-3xl font-semibold tracking-tight">Have a project in mind?</h2>
           <Link
             href="/#contact"
-            className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-80"
+            className="rounded-md bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
           >
             Send us an inquiry
           </Link>

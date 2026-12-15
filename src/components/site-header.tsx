@@ -4,16 +4,13 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-background/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
-          <span
-            aria-hidden
-            className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]"
-          />
+    <header className="sticky top-0 z-10 border-b border-line bg-background/85 backdrop-blur">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <Link href="/" className="text-xl font-bold tracking-tight lowercase">
           {site.name}
+          <span className="text-accent">.</span>
         </Link>
-        <div className="flex items-center gap-6 text-sm text-muted">
+        <div className="flex items-center gap-5 text-[15px] text-muted sm:gap-6">
           <Link href="/#services" className="hidden hover:text-foreground sm:inline">
             Services
           </Link>
@@ -25,7 +22,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/#contact"
-            className="rounded-full bg-foreground px-4 py-1.5 text-background transition-opacity hover:opacity-80"
+            className="rounded-md bg-accent px-4 py-1.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
           >
             Contact
           </Link>
