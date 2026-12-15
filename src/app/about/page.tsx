@@ -46,7 +46,7 @@ export default function AboutPage() {
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
             {about.values.map((v) => (
-              <article key={v.title} className="bg-background p-8">
+              <article key={v.title} className="bg-surface p-8">
                 <h3 className="text-lg font-semibold">{v.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{v.text}</p>
               </article>
