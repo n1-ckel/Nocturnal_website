@@ -39,9 +39,9 @@ const QR_CELLS: [number, number][] = (() => {
 function Finder({ x, y }: { x: number; y: number }) {
   return (
     <>
-      <rect x={x} y={y} width={7} height={7} fill="#1a120c" />
-      <rect x={x + 1} y={y + 1} width={5} height={5} fill="#f4eadc" />
-      <rect x={x + 2} y={y + 2} width={3} height={3} fill="#1a120c" />
+      <rect x={x} y={y} width={7} height={7} fill="#0d2a2c" />
+      <rect x={x + 1} y={y + 1} width={5} height={5} fill="#f7ecd5" />
+      <rect x={x + 2} y={y + 2} width={3} height={3} fill="#0d2a2c" />
     </>
   );
 }
@@ -84,11 +84,11 @@ export function OrderDemo() {
     <div className="lamp-glow grid items-center justify-items-center gap-6 rounded-2xl p-2 sm:p-6 lg:grid-cols-[auto_minmax(0,1fr)]">
       {/* Phone */}
       <div
-        className="relative h-[440px] w-[230px] overflow-hidden rounded-[38px] border-8 border-device-edge bg-device text-[#f4eadc] shadow-2xl sm:h-[500px] sm:w-[250px]"
+        className="relative h-[440px] w-[230px] overflow-hidden rounded-[38px] border-8 border-device-edge bg-device text-[#f7ecd5] shadow-2xl sm:h-[500px] sm:w-[250px]"
         aria-label="Demo phone"
       >
         <div className={screenClass("qr")} aria-hidden={screen !== "qr"}>
-          <div className="m-auto w-[180px] rounded-xl bg-[#f4eadc] p-4 text-center text-[#1a120c]">
+          <div className="m-auto w-[180px] rounded-xl bg-[#f7ecd5] p-4 text-center text-[#0d2a2c]">
             <b className="block text-[13px] tracking-wider">TABLE 7</b>
             <svg
               viewBox="0 0 25 25"
@@ -97,7 +97,7 @@ export function OrderDemo() {
               aria-hidden
             >
               {QR_CELLS.map(([x, y]) => (
-                <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="#1a120c" />
+                <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="#0d2a2c" />
               ))}
               <Finder x={0} y={0} />
               <Finder x={18} y={0} />
@@ -108,7 +108,7 @@ export function OrderDemo() {
               type="button"
               onClick={() => setScreen("menu")}
               tabIndex={screen === "qr" ? 0 : -1}
-              className="animate-pulse-ring mt-3 w-full rounded-lg bg-[#ff5a36] py-3 font-semibold text-[#1a0d06]"
+              className="animate-pulse-ring mt-3 w-full rounded-lg bg-[#ff4d5a] py-3 font-semibold text-white"
             >
               Tap to scan
             </button>
@@ -116,17 +116,17 @@ export function OrderDemo() {
         </div>
 
         <div className={screenClass("menu")} aria-hidden={screen !== "menu"}>
-          <h3 className="text-lg font-semibold">Night Owl Café</h3>
-          <p className="mb-3 font-mono text-xs text-[#b6a691]">Table 7 · sample menu</p>
+          <h3 className="text-xl">Night Owl Café</h3>
+          <p className="mb-3 font-mono text-xs text-[#a7bdb7]">Table 7 · sample menu</p>
           <ul>
             {MENU.map((m, i) => (
               <li
                 key={m.name}
-                className="flex items-center justify-between border-b border-[#3a2e24] py-2.5 text-sm"
+                className="flex items-center justify-between border-b border-[#1c3c3e] py-2.5 text-sm"
               >
                 <div>
                   {m.name}
-                  <small className="block text-[#b6a691]">
+                  <small className="block text-[#a7bdb7]">
                     {m.note} · ${m.price.toFixed(2)}
                   </small>
                 </div>
@@ -138,7 +138,7 @@ export function OrderDemo() {
                       onClick={() => change(i, d)}
                       tabIndex={screen === "menu" ? 0 : -1}
                       aria-label={`${d > 0 ? "Add" : "Remove"} ${m.name}`}
-                      className="grid h-7 w-7 place-items-center rounded-full border border-[#3a2e24]"
+                      className="grid h-7 w-7 place-items-center rounded-full border border-[#1c3c3e]"
                     >
                       {d > 0 ? "+" : "−"}
                     </button>
@@ -155,7 +155,7 @@ export function OrderDemo() {
             onClick={send}
             disabled={!hasItems}
             tabIndex={screen === "menu" ? 0 : -1}
-            className="mt-auto rounded-lg bg-[#ff5a36] py-3 font-semibold text-[#1a0d06] disabled:opacity-35"
+            className="mt-auto rounded-lg bg-[#ff4d5a] py-3 font-semibold text-white disabled:opacity-35"
           >
             Send order
           </button>
@@ -167,12 +167,12 @@ export function OrderDemo() {
         >
           <div className="text-4xl">✓</div>
           <h3 className="mt-2 text-lg font-semibold">Order sent</h3>
-          <p className="text-sm text-[#b6a691]">The kitchen has it. Sit back.</p>
+          <p className="text-sm text-[#a7bdb7]">The kitchen has it. Sit back.</p>
           <button
             type="button"
             onClick={() => setScreen("menu")}
             tabIndex={screen === "done" ? 0 : -1}
-            className="mt-5 w-full rounded-lg bg-[#ff5a36] py-3 font-semibold text-[#1a0d06]"
+            className="mt-5 w-full rounded-lg bg-[#ff4d5a] py-3 font-semibold text-white"
           >
             Order again
           </button>
@@ -182,27 +182,27 @@ export function OrderDemo() {
       {/* Kitchen display */}
       <div
         ref={kitchenRef}
-        className="w-full max-w-[340px] rounded-xl border border-[#3a2e24] bg-[#0c0a08] p-4 font-mono text-[13px] text-[#f4eadc] lg:max-w-none lg:min-h-[320px]"
+        className="w-full max-w-[340px] rounded-xl border border-[#1c3c3e] bg-[#081b1c] p-4 font-mono text-[13px] text-[#f7ecd5] lg:max-w-none lg:min-h-[320px]"
       >
-        <div className="mb-3 flex justify-between border-b border-dashed border-[#3a2e24] pb-2.5 text-[#b6a691]">
+        <div className="mb-3 flex justify-between border-b border-dashed border-[#1c3c3e] pb-2.5 text-[#a7bdb7]">
           <span>KITCHEN · LIVE</span>
           <span suppressHydrationWarning>{clock}</span>
         </div>
         <div aria-live="polite">
           {tickets.length === 0 ? (
-            <p className="py-8 text-center text-[#b6a691] lg:mt-16">Waiting for orders…</p>
+            <p className="py-8 text-center text-[#a7bdb7] lg:mt-16">Waiting for orders…</p>
           ) : (
             tickets.map((t, i) => (
               <div
                 key={t.id}
-                className="animate-drop mb-2.5 rounded-md bg-[#f4eadc] p-3 text-[#1a120c]"
+                className="animate-drop mb-2.5 rounded-md bg-[#f7ecd5] p-3 text-[#0d2a2c]"
               >
                 <div className="flex justify-between">
                   <b>
                     #{t.id} · Table 7
                   </b>
                   {i === 0 && (
-                    <span className="rounded-sm bg-[#ff5a36] px-1.5 text-[11px] font-semibold text-[#1a0d06]">
+                    <span className="rounded-sm bg-[#ff4d5a] px-1.5 text-[11px] font-semibold text-white">
                       NEW
                     </span>
                   )}

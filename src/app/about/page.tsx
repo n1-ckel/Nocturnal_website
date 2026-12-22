@@ -76,7 +76,7 @@ export default function AboutPage() {
           <h2 className="text-3xl font-semibold tracking-tight">Have a project in mind?</h2>
           <Link
             href="/#contact"
-            className="rounded-md bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
+            className="rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
           >
             Send us an inquiry
           </Link>
