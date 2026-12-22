@@ -1,7 +1,8 @@
 import { InquiryForm } from "@/components/inquiry-form";
 import { OrderDemo } from "@/components/order-demo";
 import { SectionLabel } from "@/components/section-label";
-import { services, steps } from "@/lib/site";
+import Image from "next/image";
+import { services, steps, work } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -60,10 +61,91 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Our work: Table Order, playable in a window like a video player */}
+      <section id="work" className="scroll-mt-20 border-t border-line">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <SectionLabel index="02" label="Our work" />
+
+          {/* Player */}
+          <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-device shadow-2xl">
+            <div className="flex items-center gap-3 border-b border-device-edge px-4 py-2.5 text-[#f7ecd5]">
+              <span aria-hidden className="flex gap-1.5">
+                <i className="h-2.5 w-2.5 rounded-full bg-[#ff4d5a]" />
+                <i className="h-2.5 w-2.5 rounded-full bg-[#f7ecd5]/40" />
+                <i className="h-2.5 w-2.5 rounded-full bg-[#f7ecd5]/40" />
+              </span>
+              <span className="truncate font-mono text-xs opacity-75">
+                Table Order · live demo
+              </span>
+              <a
+                href="/demo/table-order"
+                target="_blank"
+                rel="noopener"
+                className="ml-auto shrink-0 rounded-full border border-device-edge px-3 py-1 text-xs hover:border-[#f7ecd5]"
+              >
+                Full screen ↗
+              </a>
+            </div>
+            <iframe
+              src="/demo/table-order"
+              title="Table Order live demo"
+              loading="lazy"
+              className="block h-[640px] w-full bg-device sm:h-[600px]"
+            />
+          </div>
+
+          {/* Title + description, under the player */}
+          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div>
+              <h2 className="text-3xl sm:text-4xl">
+                <span className="text-accent">{work.title}:</span> {work.headline}
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted text-pretty">{work.intro}</p>
+              <p className="mt-4 leading-relaxed text-pretty">{work.tryIt}</p>
+              <a
+                href="#contact"
+                className="mt-7 inline-block rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
+              >
+                Want this for your business?
+              </a>
+            </div>
+            <div>
+              <ul className="space-y-2">
+                {work.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 font-mono text-xs text-muted">{work.stack}</p>
+            </div>
+          </div>
+
+          {/* Screenshots from the real app */}
+          <p className="mt-14 font-mono text-xs text-muted">From the live app</p>
+          <div className="mt-4 grid gap-8 sm:grid-cols-3">
+            {work.images.map((img) => (
+              <figure key={img.src}>
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={866}
+                  height={750}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="w-full rounded-xl border border-line"
+                />
+                <figcaption className="mt-3 text-sm text-muted">{img.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Process */}
       <section id="process" className="scroll-mt-20 border-t border-line bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <SectionLabel index="02" label="Process" />
+          <SectionLabel index="03" label="Process" />
           <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
             Simple from first message to launch.
           </h2>
@@ -85,7 +167,7 @@ export default function Home() {
       <section id="contact" className="scroll-mt-20 border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 py-20 md:grid-cols-[1fr_1.4fr]">
           <div>
-            <SectionLabel index="03" label="Contact" />
+            <SectionLabel index="04" label="Contact" />
             <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
               Interested? Let&apos;s talk.
             </h2>

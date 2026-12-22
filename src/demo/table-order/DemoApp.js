@@ -1,0 +1,77 @@
+'use client';
+
+// The Table Order demo: the guest phone, kitchen screen and cashier, switched with tabs.
+// All three share the in-browser demo store, so an order sent as a guest shows up in the
+// kitchen, and checking out at the cashier clears the guest's bill.
+import { useState } from 'react';
+import { LangProvider } from '@/demo/table-order/lib/i18n';
+import { resetDemo, useDemo } from '@/demo/table-order/store';
+import CustomerView from '@/demo/table-order/CustomerView';
+import KitchenView from '@/demo/table-order/KitchenView';
+import CashierView from '@/demo/table-order/CashierView';
+
+const TABS = [
+  { id: 'guest', label: 'Guest · Table 1', hint: 'Add dishes, then "Review order" and send it to the kitchen.' },
+  { id: 'kitchen', label: 'Kitchen', hint: 'Start orders, mark them served, or cancel a new one.' },
+  { id: 'cashier', label: 'Cashier', hint: 'Pick a table with a bill, check out and see the receipt.' },
+];
+
+export default function DemoApp() {
+  const [tab, setTab] = useState('guest');
+  const [toast, setToast] = useState(false);
+  const [resetKey, setResetKey] = useState(0);
+  const demo = useDemo();
+  const newCount = demo.orders.filter((o) => o.status === 'new').length;
+  const openTables = new Set(
+    demo.orders.filter((o) => ['new', 'preparing', 'served'].includes(o.status)).map((o) => o.table)
+  ).size;
+
+  function go(id) {
+    setTab(id);
+    setToast(false);
+    window.scrollTo(0, 0);
+  }
+
+  function reset() {
+    resetDemo();
+    setResetKey((k) => k + 1);
+    go('guest');
+  }
+
+  const badge = { kitchen: newCount, cashier: openTables };
+  const current = TABS.find((x) => x.id === tab);
+
+  return (
+    <LangProvider>
+      <div className="demo-bar">
+        <div className="demo-tabs" role="tablist" aria-label="Demo screens">
+          {TABS.map((x) => (
+            <button key={x.id} role="tab" aria-selected={tab === x.id} onClick={() => go(x.id)}>
+              {x.label}
+              {badge[x.id] > 0 && <span className="demo-badge num">{badge[x.id]}</span>}
+            </button>
+          ))}
+        </div>
+        <button className="demo-reset" onClick={reset}>
+          Reset demo
+        </button>
+      </div>
+      <p className="demo-hint">
+        <b>Demo</b> · {current.hint} Nothing here reaches a real restaurant.
+      </p>
+      {toast && (
+        <div className="demo-toast" role="status">
+          <span>Order sent. It's on the kitchen screen now.</span>
+          <button className="btn sm" onClick={() => go('kitchen')}>
+            Open kitchen →
+          </button>
+        </div>
+      )}
+      <div key={`${tab}-${resetKey}`}>
+        {tab === 'guest' && <CustomerView table={1} onSent={() => setToast(true)} />}
+        {tab === 'kitchen' && <KitchenView />}
+        {tab === 'cashier' && <CashierView />}
+      </div>
+    </LangProvider>
+  );
+}

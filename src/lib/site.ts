@@ -42,6 +42,43 @@ export const services = [
   },
 ] as const;
 
+// "Our work" section on the home page. Screenshots live in /public/work.
+export const work = {
+  title: "Table Order",
+  headline: "QR ordering for teahouses, cafés and restaurants.",
+  intro:
+    "Our own ordering system, live online. Guests scan the code on their table and order from their phone in Burmese or English. The order reaches the kitchen screen in seconds, and the owner runs the menu and sees the day's sales from one place.",
+  features: [
+    "No app or login for guests: scan, order, done",
+    "Burmese and English, light and dark mode",
+    "Kitchen screen with sound alerts for new orders",
+    "Cashier with bills and printable receipts",
+    "Menu editor with photos and one-tap sold out",
+    "Sales dashboard with Excel export",
+    "A printable QR code for every table",
+  ],
+  tryIt:
+    "Try it above: order as a guest at Table 1, watch it land on the kitchen screen, then check the table out at the cashier. It's the real app's screens running on sample data, so nothing reaches a real restaurant.",
+  stack: "Built with Next.js and Firebase, on low-cost hosting.",
+  images: [
+    {
+      src: "/work/table-order-menu-my.jpg",
+      alt: "The same customer menu in Burmese",
+      caption: "The same menu in Burmese, one tap away.",
+    },
+    {
+      src: "/work/table-order-sales.jpg",
+      alt: "Owner sales dashboard with daily totals and a sales-by-day chart",
+      caption: "Sales dashboard: totals, best sellers, receipts and Excel export.",
+    },
+    {
+      src: "/work/table-order-menu-editor.jpg",
+      alt: "Owner menu editor with Burmese and English dish names",
+      caption: "Menu editor: Burmese and English names, photos and a sold-out switch.",
+    },
+  ],
+};
+
 export const steps = [
   { title: "Inquiry", text: "Tell us what you need through the form below." },
   { title: "Consultation", text: "We talk through your goals, scope and budget." },

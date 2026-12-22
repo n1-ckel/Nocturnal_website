@@ -14,8 +14,8 @@ export function SiteHeader() {
           <Link href="/#services" className="hidden hover:text-foreground sm:inline">
             Services
           </Link>
-          <Link href="/#process" className="hidden hover:text-foreground sm:inline">
-            Process
+          <Link href="/#work" className="hidden hover:text-foreground sm:inline">
+            Work
           </Link>
           <Link href="/about" className="hover:text-foreground">
             About

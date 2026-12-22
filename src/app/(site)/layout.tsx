@@ -3,7 +3,7 @@ import { Azeret_Mono, Gloock, Lexend } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
-import "./globals.css";
+import "../globals.css";
 
 const gloock = Gloock({
   variable: "--font-gloock",
