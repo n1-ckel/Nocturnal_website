@@ -7,7 +7,7 @@ import { budgets, services } from "@/lib/site";
 const initialState: InquiryState = { status: "idle" };
 
 const inputClass =
-  "w-full rounded-lg border border-line bg-white px-4 py-3 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-foreground aria-invalid:border-red-500";
+  "w-full rounded-lg border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-foreground aria-invalid:border-red-500";
 
 export function InquiryForm() {
   const [state, formAction, pending] = useActionState(sendInquiry, initialState);
@@ -16,7 +16,7 @@ export function InquiryForm() {
     return (
       <div
         role="status"
-        className="flex flex-col justify-center rounded-2xl border border-line bg-white p-10"
+        className="flex flex-col justify-center rounded-2xl border border-line bg-surface p-10"
       >
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Sent</p>
         <h3 className="mt-3 text-2xl font-semibold tracking-tight">Thanks, we got it.</h3>
@@ -92,7 +92,7 @@ export function InquiryForm() {
           {services.map((s) => (
             <label
               key={s.id}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-white px-4 py-3 text-sm transition-colors has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm transition-colors has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
             >
               <input
                 type="radio"
@@ -105,7 +105,7 @@ export function InquiryForm() {
             </label>
           ))}
         </div>
-        {e.service && <p className="mt-1.5 text-xs text-red-600">{e.service[0]}</p>}
+        {e.service && <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{e.service[0]}</p>}
       </fieldset>
 
       <Field label="Message" error={e.message}>
@@ -121,7 +121,7 @@ export function InquiryForm() {
       </Field>
 
       {state.status === "error" && state.message && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {state.message}
         </p>
       )}
@@ -129,7 +129,7 @@ export function InquiryForm() {
       <button
         type="submit"
         disabled={pending}
-        className="justify-self-start rounded-full bg-foreground px-7 py-3 text-sm font-medium text-background transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="justify-self-start rounded-md bg-accent px-7 py-3 font-semibold text-on-accent transition-opacity hover:opacity-85 disabled:opacity-50"
       >
         {pending ? "Sending…" : "Send inquiry"}
       </button>
@@ -155,7 +155,7 @@ function Field({
         {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
       </span>
       {children}
-      {error && <span className="text-xs text-red-600">{error[0]}</span>}
+      {error && <span className="text-xs text-red-600 dark:text-red-400">{error[0]}</span>}
     </label>
   );
 }

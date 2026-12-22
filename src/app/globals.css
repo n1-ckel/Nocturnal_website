@@ -1,11 +1,37 @@
 @import "tailwindcss";
 
+/* "After Hours" theme. data-theme on <html> is "dark" (café at night, the default)
+   or "light" (café by day). It is set before paint by the script in layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #fafafa;
-  --foreground: #111111;
-  --muted: #6b6b6b;
-  --line: #e5e5e5;
-  --accent: #3b3bd4;
+  /* Café by day */
+  --background: #f6efe4;
+  --foreground: #1c140e;
+  --muted: #6e5f4f;
+  --line: #e2d4c1;
+  --surface: #fffaf2;
+  --accent: #e2471f;
+  --on-accent: #ffffff;
+  --glow: rgba(226, 71, 31, 0.14);
+  --device: #1c140e;
+  --device-edge: #3b2e24;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Café at night */
+  --background: #15100c;
+  --foreground: #f4eadc;
+  --muted: #b6a691;
+  --line: #3a2e24;
+  --surface: #1f1813;
+  --accent: #ff5a36;
+  --on-accent: #1a0d06;
+  --glow: rgba(255, 120, 60, 0.16);
+  --device: #0b0907;
+  --device-edge: #2b221b;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -13,9 +39,13 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-on-accent: var(--on-accent);
+  --color-device: var(--device);
+  --color-device-edge: var(--device-edge);
+  --font-sans: var(--font-familjen);
+  --font-mono: var(--font-plex-mono);
 }
 
 html {
@@ -25,9 +55,50 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+}
+
+/* Warm light pooling behind the order demo, like a lamp over a table. */
+.lamp-glow {
+  background: radial-gradient(60% 70% at 35% 40%, var(--glow), transparent 70%);
+}
+
+@keyframes nt-pulse {
+  50% {
+    box-shadow: 0 0 0 8px var(--glow);
+  }
+}
+
+@keyframes nt-drop {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: nt-pulse 1.8s infinite;
+}
+
+.animate-drop {
+  animation: nt-drop 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
