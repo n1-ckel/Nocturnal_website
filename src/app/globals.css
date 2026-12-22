@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
-/* "After Hours" theme. data-theme on <html> is "dark" (café at night, the default)
-   or "light" (café by day). It is set before paint by the script in layout.tsx. */
+/* "Night Diner" theme (After Hours layout). data-theme on <html> is "dark" (the default)
+   or "light" (daytime). It is set before paint by the script in layout.tsx. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Café by day */
-  --background: #f6efe4;
-  --foreground: #1c140e;
-  --muted: #6e5f4f;
-  --line: #e2d4c1;
-  --surface: #fffaf2;
-  --accent: #e2471f;
+  /* Daytime */
+  --background: #f4ead6;
+  --foreground: #0d2a2c;
+  --muted: #4f6764;
+  --line: #ddcfb4;
+  --surface: #fbf3e3;
+  --accent: #e23545;
   --on-accent: #ffffff;
-  --glow: rgba(226, 71, 31, 0.14);
-  --device: #1c140e;
-  --device-edge: #3b2e24;
+  --glow: rgba(226, 53, 69, 0.12);
+  --device: #0d2a2c;
+  --device-edge: #1c3c3e;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  /* Café at night */
-  --background: #15100c;
-  --foreground: #f4eadc;
-  --muted: #b6a691;
-  --line: #3a2e24;
-  --surface: #1f1813;
-  --accent: #ff5a36;
-  --on-accent: #1a0d06;
-  --glow: rgba(255, 120, 60, 0.16);
-  --device: #0b0907;
-  --device-edge: #2b221b;
+  /* Night */
+  --background: #0d2a2c;
+  --foreground: #f7ecd5;
+  --muted: #a7bdb7;
+  --line: #1f4144;
+  --surface: #113335;
+  --accent: #ff4d5a;
+  --on-accent: #ffffff;
+  --glow: rgba(255, 77, 90, 0.16);
+  --device: #081b1c;
+  --device-edge: #1c3c3e;
   color-scheme: dark;
 }
 
@@ -44,12 +44,23 @@
   --color-on-accent: var(--on-accent);
   --color-device: var(--device);
   --color-device-edge: var(--device-edge);
-  --font-sans: var(--font-familjen);
-  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-lexend);
+  --font-display: var(--font-gloock);
+  --font-mono: var(--font-azeret);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Headlines use Gloock at its single weight. Kept outside Tailwind's layers on
+   purpose so it wins over font-bold/font-semibold classes on headings. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-gloock), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 body {

@@ -12,7 +12,7 @@ export default function Home() {
           <p className="mb-5 font-mono text-xs text-muted">
             Websites · Dashboards · Table QR ordering · Small apps
           </p>
-          <h1 className="text-[clamp(2.6rem,6vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance">
+          <h1 className="text-[clamp(2.6rem,6vw,4.75rem)] leading-[1] text-balance">
             Try it. <span className="text-accent">Order a coffee</span> right here.
           </h1>
           <p className="mt-6 max-w-[30em] text-lg text-muted text-pretty">
@@ -22,13 +22,13 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#contact"
-              className="rounded-md bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
+              className="rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
             >
               Start a project
             </a>
             <a
               href="#services"
-              className="rounded-md border border-line px-6 py-3.5 font-semibold transition-colors hover:border-foreground"
+              className="rounded-full border border-line px-6 py-3.5 font-semibold transition-colors hover:border-foreground"
             >
               See what we do
             </a>

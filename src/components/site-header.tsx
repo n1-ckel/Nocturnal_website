@@ -6,7 +6,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-background/85 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="text-xl font-bold tracking-tight">
+        <Link href="/" className="font-display text-2xl">
           {site.name}
           <span className="text-accent">.</span>
         </Link>
@@ -22,7 +22,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/#contact"
-            className="rounded-md bg-accent px-4 py-1.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
+            className="rounded-full bg-accent px-4 py-1.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
           >
             Contact
           </Link>
