@@ -38,9 +38,71 @@ function seed() {
       order('o2', 3, [item('d10', 1)], 'preparing', 6),
       order('o3', 5, [item('d6', 1), item('d13', 1)], 'new', 2, 'Less spicy please'),
     ],
-    receipts: [],
-    nextReceipt: 1,
+    ...history(menu, now),
   };
+}
+
+// 30 days of made-up checkouts and a few cancellations, so the sales dashboard has
+// something to show. A fixed random seed keeps the numbers the same on every visit.
+function history(menu, now) {
+  let a = 20261222;
+  const rand = () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // Popular dishes come up more often.
+  const weights = [9, 6, 4, 6, 3, 5, 4, 5, 3, 4, 12, 5, 4];
+  const total = weights.reduce((x, y) => x + y, 0);
+  const pickDish = () => {
+    let r = rand() * total;
+    for (let i = 0; i < menu.length; i++) if ((r -= weights[i] || 1) < 0) return menu[i];
+    return menu[0];
+  };
+  const lines = () => {
+    const out = new Map();
+    const n = 1 + Math.floor(rand() * 4);
+    for (let i = 0; i < n; i++) {
+      const m = pickDish();
+      const l = out.get(m.id) || { id: m.id, nameEn: m.nameEn, nameMy: m.nameMy, price: m.price, qty: 0 };
+      l.qty += 1 + (rand() < 0.25 ? 1 : 0);
+      out.set(m.id, l);
+    }
+    return [...out.values()];
+  };
+  const receipts = [];
+  const cancelledLog = [];
+  const year = new Date(now).getFullYear();
+  for (let d = 29; d >= 0; d--) {
+    const day = new Date(now);
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() - d);
+    const weekend = day.getDay() === 0 || day.getDay() === 6;
+    const bills = Math.round((weekend ? 26 : 17) + rand() * 9);
+    for (let i = 0; i < bills; i++) {
+      // Busy at breakfast and early evening, like a teahouse.
+      const peak = rand() < 0.55 ? 7 + rand() * 4 : 15 + rand() * 5;
+      const at = day.getTime() + peak * 3600000;
+      if (at > now - 5 * MIN) continue;
+      const items = lines();
+      const table = 1 + Math.floor(rand() * 6);
+      if (rand() < 0.02) {
+        cancelledLog.push({
+          id: `c${cancelledLog.length + 1}`, table, items, status: 'cancelled',
+          total: items.reduce((x, l) => x + l.qty * l.price, 0), createdAt: at, updatedAt: at + 3 * MIN,
+        });
+        continue;
+      }
+      receipts.push({
+        id: `h${receipts.length + 1}`, table, items, year,
+        total: items.reduce((x, l) => x + l.qty * l.price, 0), createdAt: at + 40 * MIN,
+      });
+    }
+  }
+  receipts.sort((x, y) => x.createdAt - y.createdAt);
+  receipts.forEach((r, i) => (r.number = i + 1));
+  return { receipts, cancelledLog, nextReceipt: receipts.length + 1 };
 }
 
 let state = seed();
@@ -110,12 +172,13 @@ export function checkout(table, lines, total) {
     restaurantNameMy: state.restaurant.nameMy,
     createdAt: new Date(),
   };
+  const stored = { ...receipt, createdAt: receipt.createdAt.getTime() };
   set({
     ...state,
     orders: state.orders.map((o) =>
       o.table === table && ['new', 'preparing', 'served'].includes(o.status) ? { ...o, status: 'paid' } : o
     ),
-    receipts: [...state.receipts, receipt],
+    receipts: [...state.receipts, stored],
     nextReceipt: number + 1,
   });
   return receipt;

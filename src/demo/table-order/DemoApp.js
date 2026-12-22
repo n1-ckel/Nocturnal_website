@@ -9,17 +9,21 @@ import { resetDemo, useDemo } from '@/demo/table-order/store';
 import CustomerView from '@/demo/table-order/CustomerView';
 import KitchenView from '@/demo/table-order/KitchenView';
 import CashierView from '@/demo/table-order/CashierView';
+import SalesView from '@/demo/table-order/SalesView';
 
 const TABS = [
   { id: 'guest', label: 'Guest · Table 1', hint: 'Add dishes, then "Review order" and send it to the kitchen.' },
   { id: 'kitchen', label: 'Kitchen', hint: 'Start orders, mark them served, or cancel a new one.' },
   { id: 'cashier', label: 'Cashier', hint: 'Pick a table with a bill, check out and see the receipt.' },
+  { id: 'sales', label: 'Sales dashboard', hint: 'The owner\'s view: sales by hour or day, best sellers, receipts and CSV export. Checkouts you make appear under Today.' },
 ];
 
 export default function DemoApp() {
   const [tab, setTab] = useState('guest');
   const [toast, setToast] = useState(false);
   const [resetKey, setResetKey] = useState(0);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetDone, setResetDone] = useState(false);
   const demo = useDemo();
   const newCount = demo.orders.filter((o) => o.status === 'new').length;
   const openTables = new Set(
@@ -29,13 +33,16 @@ export default function DemoApp() {
   function go(id) {
     setTab(id);
     setToast(false);
+    setResetDone(false);
     window.scrollTo(0, 0);
   }
 
   function reset() {
     resetDemo();
     setResetKey((k) => k + 1);
+    setConfirmReset(false);
     go('guest');
+    setResetDone(true);
   }
 
   const badge = { kitchen: newCount, cashier: openTables };
@@ -52,13 +59,27 @@ export default function DemoApp() {
             </button>
           ))}
         </div>
-        <button className="demo-reset" onClick={reset}>
-          Reset demo
-        </button>
+        {confirmReset ? (
+          <div className="demo-confirm" role="group" aria-label="Confirm reset">
+            <span>Clear your orders, checkouts and changes?</span>
+            <button className="demo-reset danger" onClick={reset}>Yes, reset</button>
+            <button className="demo-reset" onClick={() => setConfirmReset(false)}>Cancel</button>
+          </div>
+        ) : (
+          <button className="demo-reset" onClick={() => setConfirmReset(true)}>
+            Reset demo
+          </button>
+        )}
       </div>
       <p className="demo-hint">
         <b>Demo</b> · {current.hint} Nothing here reaches a real restaurant.
       </p>
+      {resetDone && (
+        <div className="demo-toast" role="status">
+          <span>Demo reset. Your orders, checkouts and changes are cleared; the 3 sample orders are back.</span>
+          <button className="btn ghost sm" onClick={() => setResetDone(false)}>OK</button>
+        </div>
+      )}
       {toast && (
         <div className="demo-toast" role="status">
           <span>Order sent. It's on the kitchen screen now.</span>
@@ -71,6 +92,7 @@ export default function DemoApp() {
         {tab === 'guest' && <CustomerView table={1} onSent={() => setToast(true)} />}
         {tab === 'kitchen' && <KitchenView />}
         {tab === 'cashier' && <CashierView />}
+        {tab === 'sales' && <SalesView />}
       </div>
     </LangProvider>
   );
