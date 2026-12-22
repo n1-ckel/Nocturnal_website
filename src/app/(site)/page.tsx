@@ -61,17 +61,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Our work */}
+      {/* Our work: Table Order, playable in a window like a video player */}
       <section id="work" className="scroll-mt-20 border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <SectionLabel index="02" label="Our work" />
-          <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-start">
+
+          {/* Player */}
+          <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-device shadow-2xl">
+            <div className="flex items-center gap-3 border-b border-device-edge px-4 py-2.5 text-[#f7ecd5]">
+              <span aria-hidden className="flex gap-1.5">
+                <i className="h-2.5 w-2.5 rounded-full bg-[#ff4d5a]" />
+                <i className="h-2.5 w-2.5 rounded-full bg-[#f7ecd5]/40" />
+                <i className="h-2.5 w-2.5 rounded-full bg-[#f7ecd5]/40" />
+              </span>
+              <span className="truncate font-mono text-xs opacity-75">
+                Table Order · live demo
+              </span>
+              <a
+                href="/demo/table-order"
+                target="_blank"
+                rel="noopener"
+                className="ml-auto shrink-0 rounded-full border border-device-edge px-3 py-1 text-xs hover:border-[#f7ecd5]"
+              >
+                Full screen ↗
+              </a>
+            </div>
+            <iframe
+              src="/demo/table-order"
+              title="Table Order live demo"
+              loading="lazy"
+              className="block h-[640px] w-full bg-device sm:h-[600px]"
+            />
+          </div>
+
+          {/* Title + description, under the player */}
+          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <div>
               <h2 className="text-3xl sm:text-4xl">
                 <span className="text-accent">{work.title}:</span> {work.headline}
               </h2>
               <p className="mt-5 leading-relaxed text-muted text-pretty">{work.intro}</p>
-              <ul className="mt-6 space-y-2">
+              <p className="mt-4 leading-relaxed text-pretty">{work.tryIt}</p>
+              <a
+                href="#contact"
+                className="mt-7 inline-block rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
+              >
+                Want this for your business?
+              </a>
+            </div>
+            <div>
+              <ul className="space-y-2">
                 {work.features.map((f) => (
                   <li key={f} className="flex gap-3">
                     <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
@@ -80,28 +119,13 @@ export default function Home() {
                 ))}
               </ul>
               <p className="mt-6 font-mono text-xs text-muted">{work.stack}</p>
-              <a
-                href="#contact"
-                className="mt-8 inline-block rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
-              >
-                Want this for your business?
-              </a>
             </div>
-            <figure>
-              <Image
-                src={work.images[0].src}
-                alt={work.images[0].alt}
-                width={866}
-                height={750}
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="w-full rounded-2xl border border-line"
-                priority={false}
-              />
-              <figcaption className="mt-3 text-sm text-muted">{work.images[0].caption}</figcaption>
-            </figure>
           </div>
-          <div className="mt-10 grid gap-8 sm:grid-cols-3">
-            {work.images.slice(1).map((img) => (
+
+          {/* Screenshots from the real app */}
+          <p className="mt-14 font-mono text-xs text-muted">From the live app</p>
+          <div className="mt-4 grid gap-8 sm:grid-cols-3">
+            {work.images.map((img) => (
               <figure key={img.src}>
                 <Image
                   src={img.src}

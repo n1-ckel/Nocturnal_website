@@ -57,13 +57,10 @@ export const work = {
     "Sales dashboard with Excel export",
     "A printable QR code for every table",
   ],
+  tryIt:
+    "Try it above: order as a guest at Table 1, watch it land on the kitchen screen, then check the table out at the cashier. It's the real app's screens running on sample data, so nothing reaches a real restaurant.",
   stack: "Built with Next.js and Firebase, on low-cost hosting.",
   images: [
-    {
-      src: "/work/table-order-menu-en.jpg",
-      alt: "Table Order customer menu on a teahouse table, in English",
-      caption: "What guests see: the menu opens straight from the table's QR code.",
-    },
     {
       src: "/work/table-order-menu-my.jpg",
       alt: "The same customer menu in Burmese",
