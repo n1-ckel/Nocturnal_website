@@ -62,21 +62,31 @@ export const work = {
   dashboardNote:
     "The sales dashboard is also available on its own, connected to the way your business already takes orders.",
   stack: "Next.js · Firebase · real-time sync · role-based staff access",
+  // Captured at 2x from the demo's sample data. size: "wide" = full row, "half" = two thirds, "narrow" = phone.
   images: [
     {
-      src: "/work/table-order-menu-my.jpg",
-      alt: "The same customer menu in Burmese",
-      caption: "The same menu in Burmese, one tap away.",
-    },
-    {
       src: "/work/table-order-sales.jpg",
-      alt: "Owner sales dashboard with daily totals and a sales-by-day chart",
-      caption: "Sales dashboard: totals, best sellers, receipts and Excel export.",
+      alt: "Sales dashboard showing 30 days of revenue, bills paid, cancellations, a sales-by-day chart, best sellers and receipts",
+      caption: "Sales dashboard: revenue by day or hour, bills and average spend, best-selling dishes, a searchable receipt history and one-click Excel export.",
+      width: 2159,
+      height: 2061,
+      size: "wide" as const,
     },
     {
-      src: "/work/table-order-menu-editor.jpg",
-      alt: "Owner menu editor with Burmese and English dish names",
-      caption: "Menu editor: Burmese and English names, photos and a sold-out switch.",
+      src: "/work/table-order-kitchen.jpg",
+      alt: "Kitchen display with new and in-preparation orders, each showing table, dishes, notes and total",
+      caption: "Kitchen display: new orders arrive in real time with an audible alert, then move from New to Preparing to Served.",
+      width: 2159,
+      height: 1008,
+      size: "half" as const,
+    },
+    {
+      src: "/work/table-order-guest-my.jpg",
+      alt: "Guest menu on a phone in Burmese, with English names under each dish",
+      caption: "Guest menu on a phone, shown here in Burmese.",
+      width: 1072,
+      height: 1440,
+      size: "narrow" as const,
     },
   ],
 };

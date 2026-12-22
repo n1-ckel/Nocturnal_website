@@ -1,7 +1,7 @@
 import { InquiryForm } from "@/components/inquiry-form";
 import { OrderDemo } from "@/components/order-demo";
 import { SectionLabel } from "@/components/section-label";
-import Image from "next/image";
+import { ScreenshotGallery } from "@/components/screenshot-gallery";
 import { services, steps, work } from "@/lib/site";
 
 export default function Home() {
@@ -123,23 +123,12 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Screenshots from the real app */}
-          <p className="mt-14 font-mono text-xs text-muted">From the live app</p>
-          <div className="mt-4 grid gap-8 sm:grid-cols-3">
-            {work.images.map((img) => (
-              <figure key={img.src}>
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={866}
-                  height={750}
-                  sizes="(min-width: 640px) 33vw, 100vw"
-                  className="w-full rounded-xl border border-line"
-                />
-                <figcaption className="mt-3 text-sm text-muted">{img.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          {/* Screenshots, large and click-to-enlarge */}
+          <h3 className="mt-20 text-2xl sm:text-3xl">Inside the system</h3>
+          <p className="mt-2 mb-8 max-w-2xl text-muted text-pretty">
+            The owner, kitchen and guest views at full size. Select any image to enlarge it.
+          </p>
+          <ScreenshotGallery shots={work.images} />
         </div>
       </section>
 
