@@ -1,7 +1,8 @@
 import { InquiryForm } from "@/components/inquiry-form";
 import { OrderDemo } from "@/components/order-demo";
 import { SectionLabel } from "@/components/section-label";
-import { services, steps } from "@/lib/site";
+import Image from "next/image";
+import { services, steps, work } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -60,10 +61,67 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Our work */}
+      <section id="work" className="scroll-mt-20 border-t border-line">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <SectionLabel index="02" label="Our work" />
+          <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-start">
+            <div>
+              <h2 className="text-3xl sm:text-4xl">
+                <span className="text-accent">{work.title}:</span> {work.headline}
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted text-pretty">{work.intro}</p>
+              <ul className="mt-6 space-y-2">
+                {work.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 font-mono text-xs text-muted">{work.stack}</p>
+              <a
+                href="#contact"
+                className="mt-8 inline-block rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
+              >
+                Want this for your business?
+              </a>
+            </div>
+            <figure>
+              <Image
+                src={work.images[0].src}
+                alt={work.images[0].alt}
+                width={866}
+                height={750}
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="w-full rounded-2xl border border-line"
+                priority={false}
+              />
+              <figcaption className="mt-3 text-sm text-muted">{work.images[0].caption}</figcaption>
+            </figure>
+          </div>
+          <div className="mt-10 grid gap-8 sm:grid-cols-3">
+            {work.images.slice(1).map((img) => (
+              <figure key={img.src}>
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={866}
+                  height={750}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="w-full rounded-xl border border-line"
+                />
+                <figcaption className="mt-3 text-sm text-muted">{img.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Process */}
       <section id="process" className="scroll-mt-20 border-t border-line bg-surface">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <SectionLabel index="02" label="Process" />
+          <SectionLabel index="03" label="Process" />
           <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
             Simple from first message to launch.
           </h2>
@@ -85,7 +143,7 @@ export default function Home() {
       <section id="contact" className="scroll-mt-20 border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 py-20 md:grid-cols-[1fr_1.4fr]">
           <div>
-            <SectionLabel index="03" label="Contact" />
+            <SectionLabel index="04" label="Contact" />
             <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
               Interested? Let&apos;s talk.
             </h2>
