@@ -1,5 +1,5 @@
-import DemoApp from "@/demo/table-order/DemoApp";
+import DemoClient from "@/demo/table-order/DemoClient";
 
 export default function TableOrderDemoPage() {
-  return <DemoApp />;
+  return <DemoClient />;
 }
