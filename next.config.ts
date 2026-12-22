@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Screenshots in the Work gallery are served at quality 90 so small text stays sharp.
+  images: { qualities: [75, 90] },
   turbopack: {
     rules: {
       "*.css": {
