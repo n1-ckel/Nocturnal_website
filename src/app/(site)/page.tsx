@@ -102,6 +102,7 @@ export default function Home() {
               </h2>
               <p className="mt-5 leading-relaxed text-muted text-pretty">{work.intro}</p>
               <p className="mt-4 leading-relaxed text-pretty">{work.tryIt}</p>
+              <p className="mt-4 leading-relaxed text-muted text-pretty">{work.dashboardNote}</p>
               <a
                 href="#contact"
                 className="mt-7 inline-block rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"

@@ -45,21 +45,23 @@ export const services = [
 // "Our work" section on the home page. Screenshots live in /public/work.
 export const work = {
   title: "Table Order",
-  headline: "QR ordering for teahouses, cafés and restaurants.",
+  headline: "QR ordering and sales reporting for restaurants, cafés and teahouses.",
   intro:
-    "Our own ordering system, live online. Guests scan the code on their table and order from their phone in Burmese or English. The order reaches the kitchen screen in seconds, and the owner runs the menu and sees the day's sales from one place.",
+    "Table Order is our in-house ordering platform. Guests scan the QR code at their table and order from their own phone in Burmese or English. Orders reach the kitchen display within seconds, the cashier settles bills and issues receipts, and the owner manages the menu and reviews performance from a single dashboard.",
   features: [
-    "No app or login for guests: scan, order, done",
-    "Burmese and English, light and dark mode",
-    "Kitchen screen with sound alerts for new orders",
-    "Cashier with bills and printable receipts",
-    "Menu editor with photos and one-tap sold out",
-    "Sales dashboard with Excel export",
-    "A printable QR code for every table",
+    "Ordering without an app or account for guests",
+    "Fully bilingual in Burmese and English, with light and dark themes",
+    "Real-time kitchen display with audible new-order alerts",
+    "Cashier billing with printable receipts",
+    "Menu management with photos and instant sold-out control",
+    "Sales dashboard: revenue by hour and day, best sellers, receipt history and Excel export",
+    "Printable QR codes for every table",
   ],
   tryIt:
-    "Try it above: order as a guest at Table 1, watch it land on the kitchen screen, then check the table out at the cashier. It's the real app's screens running on sample data, so nothing reaches a real restaurant.",
-  stack: "Built with Next.js and Firebase, on low-cost hosting.",
+    "The demo above runs the production interface on sample data. Place an order as a guest at Table 1, follow it through the kitchen, settle the bill at the cashier, then open the sales dashboard to see it recorded. Nothing leaves your browser.",
+  dashboardNote:
+    "The sales dashboard is also available on its own, connected to the way your business already takes orders.",
+  stack: "Next.js · Firebase · real-time sync · role-based staff access",
   images: [
     {
       src: "/work/table-order-menu-my.jpg",

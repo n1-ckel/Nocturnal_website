@@ -310,3 +310,11 @@ body {
 .demo-hint { max-width: 1180px; margin: 0 auto 16px; font-size: 13px; color: var(--muted); }
 .demo-toast { max-width: 560px; margin: 0 auto 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
   background: var(--jade-soft); border-radius: var(--r); padding: 10px 12px; font-size: 14px; font-weight: 600; }
+.demo-confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--ink); }
+.demo-reset.danger { background: var(--chili); border-color: var(--chili); color: #fff; }
+@media (max-width: 600px) {
+  .demo-bar { flex-direction: column; align-items: stretch; }
+  .demo-tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
+  .demo-tabs button { justify-content: center; padding: 8px 6px; }
+  .demo-bar > .demo-reset, .demo-confirm { align-self: flex-end; }
+}
