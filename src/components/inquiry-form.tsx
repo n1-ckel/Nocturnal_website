@@ -88,7 +88,7 @@ export function InquiryForm() {
 
       <fieldset>
         <legend className="mb-2 text-sm font-medium">I&apos;m interested in</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid gap-2 sm:grid-cols-2">
           {services.map((s) => (
             <label
               key={s.id}

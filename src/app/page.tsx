@@ -10,7 +10,7 @@ export default function Home() {
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:pb-28">
         <div>
           <p className="mb-5 font-mono text-xs text-muted">
-            Websites · Dashboards · Table QR ordering
+            Websites · Dashboards · Table QR ordering · Small apps
           </p>
           <h1 className="text-[clamp(2.6rem,6vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance">
             Try it. <span className="text-accent">Order a coffee</span> right here.
@@ -42,9 +42,9 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-20">
           <SectionLabel index="01" label="Services" />
           <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-            Three things, done well.
+            Four things, done well.
           </h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
+          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
               <article key={s.id} className="border-t-2 border-accent pt-5">
                 <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>

@@ -1,7 +1,7 @@
 // Edit this file to change the business name, copy and contact details.
 
 export const site = {
-  name: "Nocturnal",
+  name: "Nocturnal Tech",
   tagline: "Websites, dashboards and QR ordering, built to work quietly in the background.",
   description:
     "We design and build clean websites, business dashboards and table QR ordering systems for growing businesses.",
@@ -32,6 +32,13 @@ export const services = [
     summary:
       "Customers scan, browse the menu and order from their table. Orders go straight to your staff.",
     points: ["Digital menu", "Order from table", "Kitchen view", "Menu updates in seconds"],
+  },
+  {
+    id: "app",
+    title: "Small Apps",
+    summary:
+      "Simple web and mobile apps for one job done well, like bookings, loyalty or an internal tool your team uses every day.",
+    points: ["Web & mobile", "Bookings & loyalty", "Internal tools", "Ongoing support"],
   },
 ] as const;
 
