@@ -312,11 +312,15 @@ body {
   background: var(--jade-soft); border-radius: var(--r); padding: 10px 12px; font-size: 14px; font-weight: 600; }
 .demo-confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--ink); }
 .demo-reset.danger { background: var(--chili); border-color: var(--chili); color: #fff; }
+.demo-select { display: none; }
+/* Phones: the tab row becomes one dropdown, on the same line as Reset. */
 @media (max-width: 600px) {
-  .demo-bar { flex-direction: column; align-items: stretch; }
-  .demo-tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
-  .demo-tabs button { justify-content: center; padding: 8px 6px; }
-  .demo-bar > .demo-reset, .demo-confirm { align-self: flex-end; }
+  .demo-tabs { display: none; }
+  .demo-bar { flex-wrap: nowrap; }
+  .demo-bar:has(.demo-confirm) { flex-wrap: wrap; }
+  .demo-select { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .demo-select select { flex: 1; min-width: 0; min-height: 44px; padding: 8px 10px; font-size: 16px; font-weight: 700; background: var(--surface); }
+  .demo-reset { white-space: nowrap; min-height: 44px; }
+  .demo-confirm span { flex-basis: 100%; }
 }
 @media (max-width: 760px) { .menu-editor { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .demo-tabs button:last-child:nth-child(odd) { grid-column: 1 / -1; } }

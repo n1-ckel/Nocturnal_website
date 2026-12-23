@@ -53,6 +53,18 @@ export default function DemoApp() {
   return (
     <LangProvider>
       <div className="demo-bar">
+        {/* Phones: one compact dropdown instead of the tab row (switched in CSS) */}
+        <label className="demo-select">
+          <span>Screen</span>
+          <select value={tab} onChange={(e) => go(e.target.value)}>
+            {TABS.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.label}
+                {badge[x.id] > 0 ? ` (${badge[x.id]})` : ''}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="demo-tabs" role="tablist" aria-label="Demo screens">
           {TABS.map((x) => (
             <button key={x.id} role="tab" aria-selected={tab === x.id} onClick={() => go(x.id)}>
