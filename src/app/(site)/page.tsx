@@ -1,8 +1,9 @@
+import { DemoPlayer } from "@/components/demo-player";
 import { InquiryForm } from "@/components/inquiry-form";
 import { OrderDemo } from "@/components/order-demo";
 import { SectionLabel } from "@/components/section-label";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
-import { services, site, steps, work } from "@/lib/site";
+import { dashboardWork, services, site, steps, work } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -66,33 +67,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-20">
           <SectionLabel index="02" label="Our work" />
 
-          {/* Player */}
-          <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-device shadow-2xl">
-            <div className="flex items-center gap-3 border-b border-device-edge px-4 py-2.5 text-[#f7ecd5]">
-              <span aria-hidden className="flex gap-1.5">
-                <i className="h-2.5 w-2.5 rounded-full bg-[#ff4d5a]" />
-                <i className="h-2.5 w-2.5 rounded-full bg-[#f7ecd5]/40" />
-                <i className="h-2.5 w-2.5 rounded-full bg-[#f7ecd5]/40" />
-              </span>
-              <span className="truncate font-mono text-xs opacity-75">
-                Table Order · live demo
-              </span>
-              <a
-                href="/demo/table-order"
-                target="_blank"
-                rel="noopener"
-                className="ml-auto shrink-0 rounded-full border border-device-edge px-3 py-1 text-xs hover:border-[#f7ecd5]"
-              >
-                Full screen ↗
-              </a>
-            </div>
-            <iframe
-              src="/demo/table-order"
-              title="Table Order live demo"
-              loading="lazy"
-              className="block h-[640px] w-full bg-device sm:h-[600px]"
-            />
-          </div>
+          <DemoPlayer title="Table Order" src="/demo/table-order" />
 
           {/* Title + description, under the player */}
           <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -126,9 +101,37 @@ export default function Home() {
           {/* Screenshots, large and click-to-enlarge */}
           <h3 className="mt-20 text-2xl sm:text-3xl">Inside the system</h3>
           <p className="mt-2 mb-8 max-w-2xl text-muted text-pretty">
-            The owner, kitchen and guest views at full size. Select any image to enlarge it.
+            The owner, kitchen and guest screens at full size. Select any image to enlarge it.
           </p>
           <ScreenshotGallery shots={work.images} />
+
+          {/* Second demo: a dashboard for any shop */}
+          <div id="dashboard-demo" className="mt-24 scroll-mt-24 border-t border-line pt-16">
+            <h2 className="text-3xl sm:text-4xl">
+              <span className="text-accent">{dashboardWork.title}:</span> {dashboardWork.headline}
+            </h2>
+            <p className="mt-5 max-w-3xl leading-relaxed text-muted text-pretty">{dashboardWork.intro}</p>
+            <DemoPlayer title={dashboardWork.title} src="/demo/dashboard" />
+            <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+              <div>
+                <p className="leading-relaxed text-pretty">{dashboardWork.tryIt}</p>
+                <a
+                  href="#contact"
+                  className="mt-7 inline-block rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent transition-opacity hover:opacity-85"
+                >
+                  Ask about a dashboard
+                </a>
+              </div>
+              <ul className="space-y-2">
+                {dashboardWork.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
