@@ -9,7 +9,9 @@ export const site = {
     "We design and build clean websites, business dashboards and table QR ordering systems for growing businesses.",
   // Shown in the footer. Leave empty strings to hide.
   contactEmail: "n0cturna1.t3ch@gmail.com",
-  whatsapp: "",
+  // Country code first, digits only.
+  whatsapp: "66932348930",
+  facebook: "https://www.facebook.com/profile.php?id=61597233374779",
   instagram: "",
 };
 

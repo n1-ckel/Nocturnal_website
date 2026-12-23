@@ -22,6 +22,11 @@ export function SiteFooter() {
               WhatsApp
             </a>
           )}
+          {site.facebook && (
+            <a href={site.facebook} className="hover:text-foreground">
+              Facebook
+            </a>
+          )}
           {site.instagram && (
             <a
               href={`https://instagram.com/${site.instagram}`}
