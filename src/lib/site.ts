@@ -6,7 +6,7 @@ export const site = {
   description:
     "We design and build clean websites, business dashboards and table QR ordering systems for growing businesses.",
   // Shown in the footer. Leave empty strings to hide.
-  contactEmail: "",
+  contactEmail: "n0cturna1.t3ch@gmail.com",
   whatsapp: "",
   instagram: "",
 };

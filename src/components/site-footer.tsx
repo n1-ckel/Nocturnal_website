@@ -8,7 +8,7 @@ export function SiteFooter() {
         <p>
           © <Year /> {site.name}
         </p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/about" className="hover:text-foreground">
             About
           </Link>
