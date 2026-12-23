@@ -73,6 +73,14 @@ export async function sendInquiry(
 
   // Local development without email set up: log the inquiry instead.
   if (!apiKey || !to) {
+    // Never tell a visitor "sent" on the live site when nothing was delivered.
+    if (process.env.NODE_ENV === "production") {
+      return {
+        status: "error",
+        message: `The form can't deliver messages right now. Please email us at ${site.contactEmail} instead.`,
+        values: raw,
+      };
+    }
     console.log("\n[inquiry] RESEND_API_KEY or INQUIRY_TO_EMAIL not set. Inquiry:\n" + body);
     return { status: "success" };
   }

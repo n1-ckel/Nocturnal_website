@@ -2,7 +2,7 @@ import { InquiryForm } from "@/components/inquiry-form";
 import { OrderDemo } from "@/components/order-demo";
 import { SectionLabel } from "@/components/section-label";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
-import { services, steps, work } from "@/lib/site";
+import { services, site, steps, work } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -165,6 +165,17 @@ export default function Home() {
               Tell us a bit about your business and what you need. We usually reply within
               one working day.
             </p>
+            {site.contactEmail && (
+              <p className="mt-6 text-sm text-muted">
+                Prefer email?{" "}
+                <a
+                  href={`mailto:${site.contactEmail}`}
+                  className="font-medium text-foreground underline decoration-accent underline-offset-4"
+                >
+                  {site.contactEmail}
+                </a>
+              </p>
+            )}
           </div>
           <InquiryForm />
         </div>
