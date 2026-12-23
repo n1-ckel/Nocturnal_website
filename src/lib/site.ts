@@ -2,6 +2,8 @@
 
 export const site = {
   name: "Nocturnal Tech",
+  // Used for link previews. Change this if you buy your own domain.
+  url: "https://nocturnal-website-tau.vercel.app",
   tagline: "Websites, dashboards and QR ordering, built to work quietly in the background.",
   description:
     "We design and build clean websites, business dashboards and table QR ordering systems for growing businesses.",
