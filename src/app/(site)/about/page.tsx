@@ -33,6 +33,16 @@ export default function AboutPage() {
             {about.story.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            <dl className="grid gap-4 border-t border-line pt-6 text-base sm:grid-cols-2">
+              <div>
+                <dt className="text-sm text-muted">Languages we write</dt>
+                <dd className="mt-1">{about.languages.join(", ")}</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted">Tools we build with</dt>
+                <dd className="mt-1">{about.tools.join(", ")}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>

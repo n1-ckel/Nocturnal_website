@@ -157,6 +157,18 @@ export function setAvailable(id, available) {
   set({ ...state, menu: state.menu.map((m) => (m.id === id ? { ...m, available } : m)) });
 }
 
+// Adds a dish (id null) or updates one, from the menu editor.
+export function saveDish(id, data) {
+  const menu = id
+    ? state.menu.map((m) => (m.id === id ? { ...m, ...data } : m))
+    : [...state.menu, { id: `d${++counter}`, available: true, sort: (state.menu.at(-1)?.sort ?? 0) + 1, ...data }];
+  set({ ...state, menu });
+}
+
+export function removeDish(id) {
+  set({ ...state, menu: state.menu.filter((m) => m.id !== id) });
+}
+
 // Marks every open order at the table paid and returns the receipt, like the real checkout.
 export function checkout(table, lines, total) {
   const year = new Date().getFullYear();

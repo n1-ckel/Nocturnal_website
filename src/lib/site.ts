@@ -58,9 +58,9 @@ export const work = {
     "Printable QR codes for every table",
   ],
   tryIt:
-    "The demo above runs the production interface on sample data. Place an order as a guest at Table 1, follow it through the kitchen, settle the bill at the cashier, then open the sales dashboard to see it recorded. Nothing leaves your browser.",
+    "The demo above runs the production interface on sample data. Place an order as a guest at Table 1, follow it through the kitchen, settle the bill at the cashier, then open the sales dashboard to see it recorded. You can also change the menu yourself in the menu editor. Nothing leaves your browser.",
   dashboardNote:
-    "The sales dashboard is also available on its own, connected to the way your business already takes orders.",
+    "The sales dashboard is also available on its own, connected to the way your business already takes orders. Not a restaurant? Try the shop dashboard below.",
   stack: "Next.js · Firebase · real-time sync · role-based staff access",
   // Captured at 2x from the demo's sample data. size: "wide" = full row, "half" = two thirds, "narrow" = phone.
   images: [
@@ -88,6 +88,31 @@ export const work = {
       height: 1440,
       size: "narrow" as const,
     },
+    {
+      src: "/work/table-order-menu-editor.jpg",
+      alt: "Menu editor with a form for a dish's names, photo, price and category beside the full menu list",
+      caption: "Menu editor: the owner changes dishes, prices and photos, or marks a dish sold out, and guests see it straight away.",
+      width: 2200,
+      height: 1612,
+      size: "wide" as const,
+    },
+  ],
+};
+
+// Second demo in "Our work": a dashboard that isn't tied to restaurants.
+export const dashboardWork = {
+  title: "Business Dashboard",
+  headline: "sales, stock and staff on one screen.",
+  intro:
+    "The same idea works for shops, online stores and service businesses. This example is a sample home and gift shop. Yours would be designed around your own figures and the decisions you make with them.",
+  tryIt:
+    "Record a sale and watch revenue, stock and staff figures update together. Switch between 7, 30 and 90 days, filter by category, or export the sales for Excel. Everything here is sample data and stays in your browser.",
+  features: [
+    "Revenue, gross profit and average sale, compared with the previous period",
+    "Best sellers and revenue by category",
+    "Stock levels with low-stock warnings and days left",
+    "Sales by team member",
+    "Excel export",
   ],
 };
 
@@ -98,16 +123,18 @@ export const steps = [
   { title: "Launch", text: "We go live and stay around for support." },
 ];
 
-// About page. Placeholder copy: replace with your own story.
+// About page.
 export const about = {
-  headline: "A small studio building practical digital tools for real businesses.",
+  headline: "A small studio making everyday business easier.",
   intro:
-    "We help shops, cafés and growing teams get online and run smarter, without the jargon or the agency price tag.",
+    "Nocturnal Tech is based in Thailand and works with businesses in Thailand and Myanmar. We build websites, dashboards, QR ordering systems and small apps.",
   story: [
-    "We started because we kept seeing the same problem: good businesses held back by outdated websites, scattered spreadsheets and paper menus.",
-    "So we focus on a few things and do them properly. A website that explains what you do. A dashboard that shows how you're doing. A QR ordering system that lets your staff focus on customers.",
-    "Every project is built around how your business actually works, and we stay around after launch to keep it running smoothly.",
+    "We started Nocturnal Tech in October 2026 with a simple aim: to give people systems that are easier and more convenient to use.",
+    "That applies to both sides of the counter. Customers should be able to find you, order and pay without friction. Owners should be able to see how the business is doing without digging through paper or spreadsheets.",
+    "Our background includes a BSc degree and certificates in website development. We would rather show than tell, so you can try our work on the home page before you contact us.",
   ],
+  languages: ["JavaScript", "TypeScript", "HTML", "CSS"],
+  tools: ["React", "Next.js", "Tailwind CSS", "Firebase"],
   values: [
     {
       title: "Simple by default",
@@ -124,10 +151,12 @@ export const about = {
   ],
 };
 
-// Replace with real price ranges in your currency, e.g. "Under $2,000".
+// Budget choices in the inquiry form. Kyats use the market rate (about 160 Ks per baht,
+// December 2026), rounded. Update them when the rate moves a lot.
 export const budgets = [
   "Not sure yet",
-  "Small project",
-  "Medium project",
-  "Large project",
+  "Under ฿10,000 (under 1.5M Ks)",
+  "฿10,000–30,000 (1.5M–5M Ks)",
+  "฿30,000–80,000 (5M–13M Ks)",
+  "Over ฿80,000 (over 13M Ks)",
 ];

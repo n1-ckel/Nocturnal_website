@@ -1,7 +1,7 @@
 'use client';
 
-// The Table Order demo: the guest phone, kitchen screen and cashier, switched with tabs.
-// All three share the in-browser demo store, so an order sent as a guest shows up in the
+// The Table Order demo: the guest phone, kitchen screen, cashier, sales dashboard and menu editor, switched with tabs.
+// They all share the in-browser demo store, so an order sent as a guest shows up in the
 // kitchen, and checking out at the cashier clears the guest's bill.
 import { useState } from 'react';
 import { LangProvider } from '@/demo/table-order/lib/i18n';
@@ -10,12 +10,14 @@ import CustomerView from '@/demo/table-order/CustomerView';
 import KitchenView from '@/demo/table-order/KitchenView';
 import CashierView from '@/demo/table-order/CashierView';
 import SalesView from '@/demo/table-order/SalesView';
+import MenuView from '@/demo/table-order/MenuView';
 
 const TABS = [
   { id: 'guest', label: 'Guest · Table 1', hint: 'Add dishes, then "Review order" and send it to the kitchen.' },
   { id: 'kitchen', label: 'Kitchen', hint: 'Start orders, mark them served, or cancel a new one.' },
   { id: 'cashier', label: 'Cashier', hint: 'Pick a table with a bill, check out and see the receipt.' },
   { id: 'sales', label: 'Sales dashboard', hint: 'The owner\'s view: sales by hour or day, best sellers, receipts and CSV export. Checkouts you make appear under Today.' },
+  { id: 'menu', label: 'Menu editor', hint: 'Add or edit a dish, or mark one sold out, then check the Guest tab.' },
 ];
 
 export default function DemoApp() {
@@ -93,6 +95,7 @@ export default function DemoApp() {
         {tab === 'kitchen' && <KitchenView />}
         {tab === 'cashier' && <CashierView />}
         {tab === 'sales' && <SalesView />}
+        {tab === 'menu' && <MenuView />}
       </div>
     </LangProvider>
   );
